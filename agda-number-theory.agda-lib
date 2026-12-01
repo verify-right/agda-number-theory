@@ -1,0 +1,4 @@
+name: agda-number-theory
+include: src
+depend: standard-library-2.4
+flags: -WnoUnsupportedIndexedMatch
