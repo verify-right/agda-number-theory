@@ -12,7 +12,7 @@ Depends on the Agda standard library 2.4.1 only.
 
 | Agda | Mathematical content |
 |---|---|
-| `commutativeRing : CommutativeRing _ _` | ℤ/pℤ with ordinary `+`, `*` on representatives and `negative k x = p ∸ (x % p)`. |
+| `commutativeRing : CommutativeRing _ _` | ℤ/pℤ with ordinary `+`, `*` on representatives, `normalize x = x % p` and `negative x = p ∸ normalize x`. |
 | `canonical-unique : x < p → y < p → x ≈ y → x ≡ y` | Each residue has exactly one representative in [0, p). |
 | `modulus-shift : x ≈ (p + x)` | Representatives may differ by p. |
 | [`Divisor.project`](src/Modular/Divisor.agda), `project-half-power` | For d ∣ n, reduction ℤ/nℤ → ℤ/dℤ preserves congruence, negation and powers. |
