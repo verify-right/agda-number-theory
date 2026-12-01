@@ -22,7 +22,8 @@ open import Algebra.Bundles using (CommutativeRing)
 open import Modular.Base using (modulus; normalize; negative)
 import Modular.Ring k as R
 open CommutativeRing R.commutativeRing using (*-monoid; ring; semiring)
-open import Modular.Power k using (_^_; powMod; powMod-correct)
+open import Modular.Power k using (_^_)
+open import Modular.Power k public using (powMod; powMod-correct)
 open import Algebra.Properties.Semiring.Exp semiring using (^-assocʳ; ^-congˡ; ^-congʳ)
 import Algebra.Properties.Ring ring as Ring
 import Order.Period *-monoid as Order
