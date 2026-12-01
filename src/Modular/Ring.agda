@@ -134,10 +134,10 @@ normalize-correct = remainder-idem
 normalize-bounded : (x : ℕ) → normalize k x < p
 normalize-bounded x = DivMod.m%n<n x p
 
-canonical-fixed : {x : ℕ} → x < p → normalize k x ≡ x
-canonical-fixed = DivMod.m<n⇒m%n≡m
+canonical-fixed : (x : ℕ) → x < p → normalize k x ≡ x
+canonical-fixed x = DivMod.m<n⇒m%n≡m
 
 -- Equal residues with canonical representatives are equal numbers.
-canonical-unique : {x y : ℕ} → x < p → y < p → x ≈ y → x ≡ y
-canonical-unique bx by equal =
-  trans (sym (canonical-fixed bx)) (trans equal (canonical-fixed by))
+canonical-unique : (x y : ℕ) → x < p → y < p → x ≈ y → x ≡ y
+canonical-unique x y bx by equal =
+  trans (sym (canonical-fixed x bx)) (trans equal (canonical-fixed y by))

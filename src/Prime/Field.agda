@@ -73,7 +73,7 @@ multiply-value a i = Fin.toℕ-fromℕ< (m%n<n (a * toℕ i) p)
 
 multiply-injective : (a : ℕ) → ¬ (a ≈ 0) → ∀ {i j} → multiply a i ≡ multiply a j → i ≡ j
 multiply-injective a a≉0 {i} {j} eq = Fin.toℕ-injective
-  (canonical-unique (Fin.toℕ<n i) (Fin.toℕ<n j)
+  (canonical-unique (toℕ i) (toℕ j) (Fin.toℕ<n i) (Fin.toℕ<n j)
     (cancel-left a (toℕ i) (toℕ j) a≉0
       (trans (sym (multiply-value a i)) (trans (cong toℕ eq) (multiply-value a j)))))
 
@@ -87,7 +87,7 @@ private
 nonzero-inverse : (a : ℕ) → ¬ (a ≈ 0) → Σ ℕ (λ b → (a * b) ≈ 1)
 nonzero-inverse a a≉0 with multiply-surjective a a≉0 (fromℕ< 1<p)
 ... | i , eq = toℕ i , trans (sym (multiply-value a i))
-  (trans (cong toℕ eq) (trans (Fin.toℕ-fromℕ< 1<p) (sym (canonical-fixed 1<p))))
+  (trans (cong toℕ eq) (trans (Fin.toℕ-fromℕ< 1<p) (sym (canonical-fixed 1 1<p))))
 
 ------------------------------------------------------------------------
 -- Fermat's little theorem
@@ -103,7 +103,7 @@ private
   ... | inj₂ y0 = y≉0 y0
 
   canonical-nonzero : (n : ℕ) → suc n < p → ¬ (suc n ≈ 0)
-  canonical-nonzero n n<p h with trans (sym (canonical-fixed n<p)) h
+  canonical-nonzero n n<p h with trans (sym (canonical-fixed (suc n) n<p)) h
   ... | ()
 
   residue-nonzero : ∀ {z} → z ∈ residues → ¬ (z ≈ 0)
@@ -124,7 +124,7 @@ private
     where
     distinct : ∀ {i j} → i < j → j < suc k → ¬ (suc i ≈ suc j)
     distinct {i} {j} i<j j<k eq = N.<⇒≢ (s≤s i<j)
-      (canonical-unique (s≤s (N.<-trans i<j j<k)) (s≤s j<k) eq)
+      (canonical-unique (suc i) (suc j) (s≤s (N.<-trans i<j j<k)) (s≤s j<k) eq)
 
   scaled-unique : (a : ℕ) → ¬ (a ≈ 0) → Unique.Unique (map (a *_) residues)
   scaled-unique a a≉0 = PairsProperties.map⁺ (Pairs.map preserves-distinct residues-unique)
