@@ -20,3 +20,12 @@ A starting position does not change the period. For example, starting at
 Their proof cancels the starting position in modular equality and applies
 the divisibility criterion above. The statement covers zero shifts and
 arbitrary natural-number representatives of the starting position.
+
+The period also determines how many distinct positions appear before the
+first return. `visits-injective` proves that visit indices below `n/g` give
+distinct residues. If visits `k ≤ l` coincide, `ordered-collision` applies
+the return criterion at visit `k`: `n/g` divides `l − k`. When both indices
+are below `n/g`, that difference is smaller than `n/g`, so it must be zero.
+For step 8 modulo 12, the first three visits from 5 are 5, 1 and 9. This
+proves distinctness within an orbit; an enumeration of all orbits remains
+a separate result.
