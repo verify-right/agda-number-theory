@@ -70,3 +70,5 @@ module Example where
   reduced = refl
   returns : 12 ∣ 8 * 3
   returns = TwelveEight.period
+  returns-from-five : (5 + 8 * 3) % 12 ≡ 5 % 12
+  returns-from-five = TwelveEight.return-backward 5 3 D.∣-refl
