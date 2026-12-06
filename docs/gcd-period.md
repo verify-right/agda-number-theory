@@ -12,3 +12,11 @@ at most every positive period. For example, step 8 modulo 12 has period 3.
 This arithmetic criterion is a prerequisite for an orbit decomposition; it
 does not itself construct the orbits. Euclid's lemma appears in [Euclid,
 *Elements*, Book VII, Proposition 30](https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII30.html).
+
+A starting position does not change the period. For example, starting at
+5 and taking three steps of size 8 modulo 12 returns to 5. The theorems
+`return-forward` and `return-backward` prove the general equivalence
+`(x + d·k) mod n = x mod n` if and only if `n/gcd(n,d)` divides `k`.
+Their proof cancels the starting position in modular equality and applies
+the divisibility criterion above. The statement covers zero shifts and
+arbitrary natural-number representatives of the starting position.

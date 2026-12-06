@@ -2,9 +2,9 @@
 -- Divisibility criterion for the period of a modular additive shift.
 module Order.GCDPeriod where
 
-open import Data.Nat.Base using (ℕ; suc; _*_; NonZero; ≢-nonZero)
+open import Data.Nat.Base using (ℕ; zero; suc; _+_; _*_; NonZero; ≢-nonZero)
 import Data.Nat.Properties as N
-open import Data.Nat.DivMod using (_/_; m*[n/m]≡n)
+open import Data.Nat.DivMod using (_/_; _%_; m*[n/m]≡n; ≡%-suc-injective; %-remove-+ʳ)
 open import Data.Nat.GCD using (gcd; gcd[m,n]∣m; gcd[m,n]∣n; gcd[m,n]≢0)
 open import Data.Nat.Coprimality using (coprime-/gcd; coprime-divisor)
 import Data.Nat.Divisibility as D
@@ -39,6 +39,22 @@ module Modulus (n d : ℕ) (positive : 0 Data.Nat.Base.< n) where
   backward k divides-k = subst₂ _∣_ n-factor
     (trans (sym (N.*-assoc g reduced-shift k)) (cong (_* k) d-factor))
     (D.*-monoʳ-∣ g (D.∣n⇒∣m*n reduced-shift divides-k))
+
+  instance
+    n-nonzero : NonZero n
+    n-nonzero = ≢-nonZero (N.m<n⇒n≢0 positive)
+
+  -- Cancel the starting point in a modular equality.
+  cancel-start : ∀ x a b → (x + a) % n ≡ (x + b) % n → a % n ≡ b % n
+  cancel-start zero a b eq = eq
+  cancel-start (suc x) a b eq = cancel-start x a b (≡%-suc-injective eq)
+
+  return-forward : ∀ x k → (x + d * k) % n ≡ x % n → reduced-modulus ∣ k
+  return-forward x k eq = forward k (D.m%n≡0⇒n∣m (d * k) n
+    (trans (cancel-start x (d * k) 0 (trans eq (cong (_% n) (sym (N.+-identityʳ x))))) (D.n∣m⇒m%n≡0 0 n (n D.∣0))))
+
+  return-backward : ∀ x k → reduced-modulus ∣ k → (x + d * k) % n ≡ x % n
+  return-backward x k divides-k = %-remove-+ʳ x (backward k divides-k)
 
   -- The reduced modulus is a period and divides every other period.
   period : n ∣ d * reduced-modulus
